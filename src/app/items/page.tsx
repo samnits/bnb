@@ -58,14 +58,6 @@ function ItemsPageInner() {
     setSelected(new Set()); fetchData()
   }
 
-  async function deleteItem(id: string, name: string) {
-    if (!confirm(`Delete "${name}"?`)) return
-    const { error } = await supabase.from('items').delete().eq('id', id)
-    if (error) return toast(error.message, 'error')
-    toast(`Deleted "${name}"`)
-    fetchData()
-  }
-
   async function bulkDelete() {
     if (selected.size === 0) return
     if (!confirm(`Delete ${selected.size} items?`)) return
